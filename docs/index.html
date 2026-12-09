@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Middle Korean Assembled Glyphs</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665e;
+    --line: #e4e0d8; --accent: #8a2d1c; --accent-soft: #f5e6e1; --warn: #c2410c;
+    --ko: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", var(--ko); }
+  header { padding: 28px 32px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0; }
+  .sub a { color: var(--accent); }
+  main { max-width: 1400px; margin: 0 auto; padding: 16px 32px 48px;
+         display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  section.card { background: var(--panel); border: 1px solid var(--line);
+                 border-radius: 10px; padding: 16px 18px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
+       color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+         padding: 5px 12px; cursor: pointer; font: inherit; font-size: 14px; color: var(--ink); }
+  .tab[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .groups { display: grid; gap: 8px; margin-bottom: 16px; }
+  .group { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .group-label { width: 70px; flex: none; font-size: 12px; color: var(--muted); }
+  .jamo-btn { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 6px;
+              background: var(--panel); cursor: pointer; font: 19px/1 var(--ko); color: var(--ink); }
+  .jamo-btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+               max-height: 78vh; }
+  .grid { display: grid; position: relative; width: max-content; }
+  .lab { font: 15px/1 var(--ko); color: var(--muted); display: flex; align-items: center;
+         justify-content: center; background: #faf8f4; }
+  .lab.top { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--line); }
+  .lab.left { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); }
+  .lab.corner { position: sticky; top: 0; left: 0; z-index: 3; font-size: 10px; }
+  .lab.on { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+  .sheet { position: relative; cursor: crosshair; background-repeat: no-repeat; }
+  .mark { position: absolute; pointer-events: none; }
+  .mark.issue { box-shadow: inset 0 0 0 2px rgba(194, 65, 12, 0.55); }
+  .mark.sel { box-shadow: inset 0 0 0 2px var(--accent); background: rgba(138, 45, 28, 0.08); }
+  .legend { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; vertical-align: -2px;
+              box-shadow: inset 0 0 0 2px rgba(194, 65, 12, 0.55); margin-right: 4px; }
+  aside { position: sticky; top: 16px; align-self: start; display: grid; gap: 16px; }
+  .crops { display: grid; gap: 10px; }
+  .crop-row { display: flex; align-items: center; gap: 12px; }
+  .crop { flex: none; border: 1px solid var(--line); border-radius: 6px; background-repeat: no-repeat;
+          background-color: #fff; }
+  .crop-name { font-size: 13px; }
+  .crop-name small { display: block; color: var(--muted); }
+  .bad { color: var(--warn); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-all; }
+  dd.ko { font-family: var(--ko); }
+  button.copy { margin-top: 10px; border: 1px solid var(--line); background: var(--panel);
+                border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+  table.stats { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.stats td, table.stats th { padding: 3px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+  table.stats td:first-child, table.stats th:first-child { text-align: left; }
+  #error { color: var(--warn); padding: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Middle Korean Assembled Glyphs</h1>
+  <p class="sub" id="sub">Loading…</p>
+</header>
+<main id="app" hidden>
+  <div>
+    <section class="card">
+      <h2>Font</h2>
+      <div class="tabs" id="fontTabs"></div>
+      <h2>Initial (choseong)</h2>
+      <div class="groups" id="initials"></div>
+      <h2 id="gridTitle">Medial × final</h2>
+      <div class="grid-wrap"><div class="grid" id="grid"></div></div>
+      <div class="legend"><i></i>The font did not compose, lacks, or clipped this syllable (see qa/ in the repository).</div>
+    </section>
+  </div>
+  <aside>
+    <section class="card">
+      <h2>Selected syllable</h2>
+      <div class="crops" id="crops"></div>
+    </section>
+    <section class="card">
+      <h2>Details</h2>
+      <dl id="details"></dl>
+      <button class="copy" id="copy">Copy jamo sequence</button>
+    </section>
+    <section class="card">
+      <h2>Font coverage</h2>
+      <table class="stats" id="stats"></table>
+    </section>
+  </aside>
+</main>
+<div id="error" hidden></div>
+<script>
+const CAT_LABELS = {
+  choseong: { basic: "Basic 17", doubled: "Doubled", light: "Light", cluster: "Clusters" },
+  jungseong: { basic: "Basic 11", two_letter: "Two-letter", plus_i: "+ ㅣ", three_letter: "Three-letter", other: "Other" },
+  jongseong: { none: "None", eight_finals: "Eight finals", other_single: "Other single", cluster: "Clusters" },
+};
+let M, NV, NT, CELL, issueSets;
+const S = { f: 0, c: 0, v: 0, t: 0 };
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => {
+  const n = Object.assign(document.createElement(tag), props);
+  for (const k of [].concat(kids)) n.append(k);
+  return n;
+};
+const sylId = (c, v, t) => (c * NV + v) * NT + t;
+const pad2 = (n) => String(n).padStart(2, "0");
+const sheetUrl = (fi, c) => `sheets/${M.fonts[fi].key}/${pad2(c)}.png`;
+
+fetch("manifest.json")
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(init)
+  .catch((e) => { $("sub").textContent = ""; $("error").hidden = false;
+                  $("error").textContent = "Could not load manifest.json (" + e.message + "). The dataset build may not have run yet."; });
+
+function init(m) {
+  M = m; NV = m.jungseong.length; NT = m.jongseong.length; CELL = m.cell;
+  issueSets = m.fonts.map((f) => new Set(f.issues));
+  const n = m.counts;
+  const repo = m.repository ? `https://github.com/${m.repository}` : "";
+  $("sub").innerHTML =
+    `${n.choseong} initials × ${n.jungseong} medials × ${n.jongseong + 1} finals (incl. none) = ` +
+    `<b>${n.syllables.toLocaleString()}</b> syllables, rendered in ${m.fonts.length} fonts ` +
+    `(${n.images.toLocaleString()} images).` +
+    (repo ? ` <a href="${repo}">Repository and Parquet files</a>.` : "") +
+    ` <a href="ipad.html"><b>Use on iPad with Tadak →</b></a>`;
+  readHash();
+  $("app").hidden = false;
+  renderStatic();
+  render();
+  window.addEventListener("hashchange", () => { readHash(); render(); });
+  $("copy").onclick = () => navigator.clipboard.writeText(currentText());
+}
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const fi = M.fonts.findIndex((f) => f.key === p.get("font"));
+  if (fi >= 0) S.f = fi;
+  for (const [k, max] of [["c", M.choseong.length], ["v", NV], ["t", NT]]) {
+    const x = parseInt(p.get(k), 10);
+    if (x >= 0 && x < max) S[k] = x;
+  }
+}
+function writeHash() {
+  history.replaceState(null, "", `#font=${M.fonts[S.f].key}&c=${S.c}&v=${S.v}&t=${S.t}`);
+}
+function set(patch) { Object.assign(S, patch); writeHash(); render(); }
+
+function renderStatic() {
+  const groups = {};
+  M.choseong.forEach((j, i) => (groups[j.category] ||= []).push([j, i]));
+  $("initials").replaceChildren(...Object.entries(groups).map(([cat, items]) =>
+    el("div", { className: "group" }, [
+      el("span", { className: "group-label", textContent: CAT_LABELS.choseong[cat] || cat }),
+      ...items.map(([j, i]) => el("button", {
+        className: "jamo-btn", textContent: j.display, title: `${j.name} ${j.codepoint}`,
+        onclick: () => set({ c: i }), dataset: { i },
+      })),
+    ])));
+  const tbody = el("tbody");
+  tbody.append(el("tr", {}, [el("th", { textContent: "Font" }), el("th", { textContent: "Composed" }),
+    el("th", { textContent: "Issues" })]));
+  for (const f of M.fonts) {
+    const pct = (100 * f.composed / f.total).toFixed(1) + "%";
+    tbody.append(el("tr", {}, [el("td", { textContent: f.name }), el("td", { textContent: pct }),
+      el("td", { textContent: f.issues.length.toLocaleString(), className: f.issues.length ? "bad" : "" })]));
+  }
+  $("stats").replaceChildren(tbody);
+}
+
+function render() {
+  $("fontTabs").replaceChildren(...M.fonts.map((f, i) => el("button", {
+    className: "tab", textContent: f.name, title: `${f.style} · ${f.license}`,
+    onclick: () => set({ f: i }), ariaPressed: String(i === S.f),
+  })));
+  for (const b of $("initials").querySelectorAll(".jamo-btn"))
+    b.setAttribute("aria-pressed", String(+b.dataset.i === S.c));
+  renderGrid();
+  renderDetail();
+}
+
+function renderGrid() {
+  const cho = M.choseong[S.c];
+  $("gridTitle").textContent = `Medial × final for initial ${cho.display} (${cho.name}) in ${M.fonts[S.f].name}`;
+  const grid = $("grid");
+  grid.style.gridTemplateColumns = `44px repeat(${NT}, ${CELL}px)`;
+  grid.style.gridTemplateRows = `34px repeat(${NV}, ${CELL}px)`;
+  const kids = [el("div", { className: "lab top left corner", textContent: "V \\ T" })];
+  M.jongseong.forEach((j, t) => kids.push(el("div", {
+    className: "lab top" + (t === S.t ? " on" : ""), textContent: j.display,
+    title: `${j.name} ${j.codepoint}`.trim(), style: `grid-column:${t + 2};grid-row:1`,
+  })));
+  M.jungseong.forEach((j, v) => kids.push(el("div", {
+    className: "lab left" + (v === S.v ? " on" : ""), textContent: j.display,
+    title: `${j.name} ${j.codepoint}`, style: `grid-column:1;grid-row:${v + 2}`,
+  })));
+  const sheet = el("div", { className: "sheet" });
+  sheet.style.cssText = `grid-column:2 / span ${NT};grid-row:2 / span ${NV};` +
+    `width:${NT * CELL}px;height:${NV * CELL}px;background-image:url(${sheetUrl(S.f, S.c)})`;
+  const issues = issueSets[S.f];
+  for (let v = 0; v < NV; v++) for (let t = 0; t < NT; t++)
+    if (issues.has(sylId(S.c, v, t))) sheet.append(mark("issue", v, t));
+  sheet.append(mark("sel", S.v, S.t));
+  sheet.onclick = (e) => {
+    const r = sheet.getBoundingClientRect();
+    const t = Math.floor((e.clientX - r.left) / CELL), v = Math.floor((e.clientY - r.top) / CELL);
+    if (t >= 0 && t < NT && v >= 0 && v < NV) set({ v, t });
+  };
+  kids.push(sheet);
+  grid.replaceChildren(...kids);
+}
+function mark(cls, v, t) {
+  return el("div", { className: "mark " + cls,
+    style: `left:${t * CELL}px;top:${v * CELL}px;width:${CELL}px;height:${CELL}px` });
+}
+
+function currentText() {
+  return M.choseong[S.c].char + M.jungseong[S.v].char + M.jongseong[S.t].char;
+}
+
+function renderDetail() {
+  const id = sylId(S.c, S.v, S.t), k = 2, size = CELL * k;
+  $("crops").replaceChildren(...M.fonts.map((f, fi) => {
+    const crop = el("div", { className: "crop", title: f.name });
+    crop.style.cssText = `width:${size}px;height:${size}px;background-image:url(${sheetUrl(fi, S.c)});` +
+      `background-size:${NT * size}px ${NV * size}px;background-position:-${S.t * size}px -${S.v * size}px`;
+    const bad = issueSets[fi].has(id);
+    return el("div", { className: "crop-row" }, [crop, el("div", { className: "crop-name" }, [
+      f.name, el("small", { textContent: bad ? "flagged: check qa/" + f.key + "_issues.csv" : f.style,
+                            className: bad ? "bad" : "" })])]);
+  }));
+  const c = M.choseong[S.c], v = M.jungseong[S.v], t = M.jongseong[S.t];
+  const text = currentText();
+  const rows = [
+    ["ID", String(id)],
+    ["Code points", [...text].map((x) => "U+" + x.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")).join(" ")],
+    ["Initial", `${c.name} · ${CAT_LABELS.choseong[c.category]}`],
+    ["Medial", `${v.name} · ${CAT_LABELS.jungseong[v.category]}`],
+    ["Final", t.char ? `${t.name} · ${CAT_LABELS.jongseong[t.category]}` : "none"],
+    ["Modern", text.normalize("NFC").length === 1 ? text.normalize("NFC") : "no precomposed form", true],
+  ];
+  $("details").replaceChildren(...rows.flatMap(([k2, val, ko]) =>
+    [el("dt", { textContent: k2 }), el("dd", { textContent: val, className: ko ? "ko" : "" })]));
+}
+</script>
+</body>
+</html>

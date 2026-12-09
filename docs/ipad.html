@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Hangul on iPad · Middle Korean Assembled Glyphs</title>
+<style>
+  :root { --bg: #fbfaf7; --panel: #fff; --ink: #1d1b18; --muted: #6b665e; --line: #e4e0d8;
+          --accent: #8a2d1c; --warn: #c2410c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 10px; }
+  p.sub { color: var(--muted); margin: 0 0 8px; }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  ol { padding-left: 22px; margin: 0; }
+  ol li { margin: 6px 0; }
+  .profiles { display: grid; gap: 10px; }
+  .profile { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+             padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .profile .sample { font-size: 26px; line-height: 1.2; }
+  .profile small { display: block; color: var(--muted); font-size: 13px; }
+  .btn { display: inline-block; border: 0; border-radius: 8px; background: var(--ink); color: #fff;
+         padding: 10px 16px; font: inherit; font-size: 15px; text-decoration: none; cursor: pointer;
+         white-space: nowrap; touch-action: manipulation; }
+  .btn.light { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 12px;
+         font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); touch-action: manipulation; }
+  .tab[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  textarea { width: 100%; min-height: 150px; padding: 14px; border: 1px solid var(--line); border-radius: 10px;
+             font-size: 30px; line-height: 1.5; resize: vertical; background: #fff; color: var(--ink); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .found { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none;
+          color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff;
+          font-size: 11px; }
+  .chip .crop { width: 48px; height: 48px; background-repeat: no-repeat; }
+  .note { font-size: 14px; color: var(--muted); }
+  .warn { color: var(--warn); }
+  code { background: #f1eee8; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Old Hangul on iPad (옛한글 iPad에서 보기)</h1>
+  <p class="sub">Type Middle Korean with <a href="https://apps.apple.com/app/id6775452099">Tadak (타닥)</a> and have it
+    display as assembled syllables. <a href="index.html">← Back to the glyph browser</a></p>
+
+  <h2>1. Install a font profile</h2>
+  <div class="card">
+    <ol>
+      <li>Open this page <b>in Safari on the iPad</b> and tap <b>Download</b> next to a font below.
+        Tap <b>Allow</b> when asked to download a configuration profile.</li>
+      <li>Open <b>Settings (설정)</b> → <b>Profile Downloaded (다운로드된 프로파일)</b> → <b>Install (설치)</b>.
+        The profile is unsigned, so iPadOS shows “Not Verified”. It contains only the font.</li>
+      <li>In Pages, Keynote, Word, GoodNotes or any app with a font menu, choose the installed font.</li>
+    </ol>
+    <p class="note">Remove it any time in Settings → General → VPN &amp; Device Management (VPN 및 기기 관리).</p>
+    <div class="profiles" id="profiles"><p class="note">Loading…</p></div>
+  </div>
+
+  <h2>2. Type with Tadak</h2>
+  <div class="card">
+    <ol>
+      <li>Install Tadak from the App Store, then turn it on in Settings → Apps → 타닥 → Keyboards (키보드).</li>
+      <li>In the Tadak app choose an Old Hangul layout: <b>두벌식 옛한글</b>, <b>세벌식 3-2015 옛한글</b>,
+        <b>신세벌식 P2 옛한글</b> or <b>세모이 옛한글</b>.</li>
+      <li>Tadak writes standard Unicode conjoining jamo, the same encoding as this dataset’s <code>text</code> column.</li>
+    </ol>
+  </div>
+
+  <h2>3. Test it here</h2>
+  <div class="card">
+    <div class="tabs" id="fontTabs"></div>
+    <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"
+      placeholder="Type here with Tadak (타닥으로 여기에 입력)"></textarea>
+    <div class="row">
+      <button class="btn light" id="sample">Insert sample (훈민정음 언해)</button>
+      <button class="btn light" id="copy">Copy</button>
+      <button class="btn light" id="clear">Clear</button>
+    </div>
+    <p class="note" id="status"></p>
+    <div class="found" id="found"></div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => {
+  const n = Object.assign(document.createElement(tag), props);
+  for (const k of [].concat(kids)) n.append(k);
+  return n;
+};
+let M, fontIdx = 0;
+
+fetch("manifest.json").then((r) => r.json()).then(init).catch(() => {
+  $("profiles").innerHTML = '<p class="warn">Could not load manifest.json; the dataset build may not have run yet.</p>';
+});
+
+function init(m) {
+  M = m;
+  const css = m.ipad_profiles.map((p) =>
+    `@font-face{font-family:"mk-${p.key}";src:url("${p.webfont}") format("woff2");font-display:swap}`).join("");
+  document.head.append(el("style", { textContent: css }));
+
+  $("profiles").replaceChildren(...m.ipad_profiles.map((p) => el("div", { className: "profile" }, [
+    el("div", {}, [
+      el("div", { className: "sample", textContent: m.preview_text.slice(0, 12),
+                  style: `font-family:"mk-${p.key}"` }),
+      el("small", { textContent: `${p.name} · ${p.license} · ${p.mb} MB` }),
+    ]),
+    el("a", { className: "btn", href: p.file, textContent: "Download", download: "" }),
+  ])));
+
+  const saved = parseInt(localStorage.getItem("mk-font") || "0", 10);
+  if (saved >= 0 && saved < m.ipad_profiles.length) fontIdx = saved;
+  $("input").value = localStorage.getItem("mk-text") || "";
+  $("input").addEventListener("input", update);
+  $("sample").onclick = () => { $("input").value += m.preview_text; update(); };
+  $("copy").onclick = () => navigator.clipboard.writeText($("input").value);
+  $("clear").onclick = () => { $("input").value = ""; update(); };
+  renderTabs();
+  update();
+}
+
+function renderTabs() {
+  $("fontTabs").replaceChildren(...M.ipad_profiles.map((p, i) => el("button", {
+    className: "tab", textContent: p.name, ariaPressed: String(i === fontIdx),
+    onclick: () => { fontIdx = i; localStorage.setItem("mk-font", i); renderTabs(); update(); },
+  })));
+  $("input").style.fontFamily = `"mk-${M.ipad_profiles[fontIdx].key}", system-ui`;
+}
+
+function index(list) {
+  const m = new Map();
+  list.forEach((j, i) => { if (j.char) m.set(j.char, i); });
+  return m;
+}
+
+function update() {
+  const text = $("input").value;
+  localStorage.setItem("mk-text", text);
+  const cho = index(M.choseong), jung = index(M.jungseong), jong = index(M.jongseong);
+  const NV = M.jungseong.length, NT = M.jongseong.length, cell = M.cell;
+  const font = M.fonts.find((f) => f.key === M.ipad_profiles[fontIdx].key) || M.fonts[0];
+  const chars = [...text.normalize("NFD")];
+  const found = [];
+  let other = 0;
+  for (let i = 0; i < chars.length; i++) {
+    const c = cho.get(chars[i]), v = jung.get(chars[i + 1]);
+    if (c !== undefined && v !== undefined) {
+      const t = jong.get(chars[i + 2]) ?? 0;
+      found.push({ c, v, t, text: chars.slice(i, i + (t ? 3 : 2)).join("") });
+      i += t ? 2 : 1;
+    } else {
+      const cp = chars[i].codePointAt(0);
+      if ((cp >= 0x1100 && cp <= 0x11FF) || (cp >= 0xA960 && cp <= 0xA97F) || (cp >= 0xD7B0 && cp <= 0xD7FF)) other++;
+    }
+  }
+  $("status").textContent = found.length
+    ? `${found.length} syllable(s) found in the dataset` + (other ? `, ${other} jamo outside the Middle Korean inventory.` : ".")
+    : (text ? "No dataset syllables recognised yet." : "");
+  $("found").replaceChildren(...found.slice(0, 200).map((s) => {
+    const id = (s.c * NV + s.v) * NT + s.t;
+    const crop = el("span", { className: "crop" });
+    crop.style.backgroundImage = `url(sheets/${font.key}/${String(s.c).padStart(2, "0")}.png)`;
+    crop.style.backgroundPosition = `-${s.t * cell}px -${s.v * cell}px`;
+    return el("a", { className: "chip", title: `#${id}`,
+      href: `index.html#font=${font.key}&c=${s.c}&v=${s.v}&t=${s.t}` }, [crop, `#${id}`]);
+  }));
+}
+</script>
+</body>
+</html>

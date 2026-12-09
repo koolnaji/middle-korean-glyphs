@@ -1,0 +1,70 @@
+{
+  "syllables": 41820,
+  "fonts": [
+    {
+      "key": "noto_sans_kr",
+      "name": "Noto Sans KR",
+      "style": "sans (gothic)",
+      "license": "OFL-1.1",
+      "source": "https://github.com/notofonts/noto-cjk",
+      "total": 41820,
+      "composed": 41820,
+      "in_cmap": 41820,
+      "clipped": 0,
+      "shards": 5,
+      "issues": 0
+    },
+    {
+      "key": "noto_serif_kr",
+      "name": "Noto Serif KR",
+      "style": "serif (myeongjo)",
+      "license": "OFL-1.1",
+      "source": "https://github.com/notofonts/noto-cjk",
+      "total": 41820,
+      "composed": 41820,
+      "in_cmap": 41820,
+      "clipped": 0,
+      "shards": 5,
+      "issues": 0
+    },
+    {
+      "key": "nanum_barun_gothic_yethangul",
+      "name": "Nanum Barun Gothic YetHangul",
+      "style": "sans (gothic)",
+      "license": "OFL-1.1",
+      "source": "https://hangeul.naver.com/font",
+      "total": 41820,
+      "composed": 41820,
+      "in_cmap": 41820,
+      "clipped": 0,
+      "shards": 5,
+      "issues": 0
+    },
+    {
+      "key": "nanum_myeongjo_yethangul",
+      "name": "Nanum Myeongjo YetHangul",
+      "style": "serif (myeongjo)",
+      "license": "OFL-1.1",
+      "source": "https://hangeul.naver.com/font",
+      "total": 41820,
+      "composed": 41820,
+      "in_cmap": 41820,
+      "clipped": 0,
+      "shards": 5,
+      "issues": 0
+    },
+    {
+      "key": "un_jamo_batang",
+      "name": "UnJamoBatang",
+      "style": "serif (batang)",
+      "license": "GPL-2.0",
+      "source": "https://kldp.net/unfonts/",
+      "total": 41820,
+      "composed": 41820,
+      "in_cmap": 41820,
+      "clipped": 0,
+      "shards": 5,
+      "issues": 0
+    }
+  ]
+}
