@@ -114,7 +114,9 @@ let M, NV, NT, CELL, issueSets;
 const S = { f: 0, c: 0, v: 0, t: 0 };
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, kids = []) => {
-  const n = Object.assign(document.createElement(tag), props);
+  const { dataset, ...rest } = props;
+  const n = Object.assign(document.createElement(tag), rest);
+  if (dataset) Object.assign(n.dataset, dataset);
   for (const k of [].concat(kids)) n.append(k);
   return n;
 };
